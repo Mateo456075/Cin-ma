@@ -3,25 +3,20 @@ info:
   title: Cynemma REST API
   description: |
     API REST officielle de la plateforme Cynemma.
-    
+
     Elle fournit les services de vérification de disponibilité, de recherche de bandes-annonces
     et d'intégration interne avec le catalogue The Movie Database (TMDB) réservé aux employés.
   version: 1.0.0
-  contact:
-    name: Équipe Cynemma
-    email: contact@cynemma.fr
 
 servers:
   - url: http://localhost:8081/cynemma-api
     description: Serveur de développement local Tomcat (port 8081)
   - url: http://localhost:8080/cynemma-api
     description: Serveur local Tomcat standard (port 8080)
-  - url: https://api.cynemma.fr
-    description: Serveur de production HTTPS
 
 tags:
   - name: Santé
-    description: Vérification de l'état du microservice et de la connexion à la base de données MariaDB.
+    description: Vérification de l'état du microservice et de la connexion à la base de données MySQL.
   - name: Bandes-annonces
     description: Recherche publique de bandes-annonces vidéo hébergées sur YouTube.
   - name: Catalogue TMDB (Interne)
@@ -34,7 +29,7 @@ paths:
         - Santé
       summary: Vérification de l'état de santé du service
       description: |
-        Interroge le service pour tester la connectivité à la base de données MariaDB
+        Interroge le service pour tester la connectivité à la base de données MySQL
         (`jdbc/cynema` via `TmdbCacheDAO`). Endpoint public sans authentification.
       operationId: checkHealth
       responses:
@@ -51,7 +46,7 @@ paths:
                     status: UP
                     database: UP
         '503':
-          description: La base de données MariaDB est inaccessible (DOWN).
+          description: La base de données MySQL est inaccessible (DOWN).
           content:
             application/json:
               schema:
@@ -373,11 +368,11 @@ paths:
       summary: Mise en cache préalable d'une bande-annonce
       description: |
         Déclenche la recherche et l'enregistrement de la clé YouTube de bande-annonce
-        dans le cache de la base de données locale (`cynema_tmdb_cache`).
-        
+        dans le cache de la base de données locale (`tmdb_cache`).
+
         Le corps de la requête doit être strictement au format JSON encodé en UTF-8
         (`Content-Type: application/json; charset=UTF-8`) et sa taille ne doit pas dépasser 4096 octets.
-        
+
         Nécessite un jeton Bearer JWT avec le rôle `EMPLOYE`.
       operationId: cacheMovieTrailer
       security:
@@ -478,8 +473,8 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: |
-        Jeton JWT signé avec l'algorithme RS256 (clé privée RSA 2048/4096 bits).
-        
+        Jeton JWT signé avec l'algorithme RS256 (clé privée RSA 3072 bits PKCS#8).
+
         Contraintes validées par `JwtTokenVerifier` :
         - Algorithme dans l'en-tête : `RS256`
         - Émetteur (`iss`) : `cynemma-main`
@@ -498,12 +493,12 @@ components:
       properties:
         status:
           type: string
-          description: Statut opérationnel global du microservice.
+          description: Statut opérationnel global du service.
           enum: [UP, DOWN]
           example: UP
         database:
           type: string
-          description: Statut de la connexion au pool de données MariaDB via `TmdbCacheDAO`.
+          description: Statut de la connexion au pool de données MySQL via `TmdbCacheDAO`.
           enum: [UP, DOWN]
           example: UP
 

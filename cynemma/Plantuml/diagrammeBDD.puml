@@ -1,4 +1,5 @@
 @startuml
+title [Conception non vérifiée par le code actuel]
 ' Paramètres visuels pour le diagramme de base de données
 hide circle
 skinparam linetype ortho

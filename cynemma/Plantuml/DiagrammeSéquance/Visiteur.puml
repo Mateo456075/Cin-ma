@@ -1,5 +1,5 @@
 @startuml
-title SD1 - Consulter les films et leurs séances
+title [Conception non vérifiée] SD1 - Consulter les films et leurs séances
 autonumber
 
 actor Visiteur

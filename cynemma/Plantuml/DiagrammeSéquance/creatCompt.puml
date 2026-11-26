@@ -1,5 +1,5 @@
 @startuml
-title SD3 - Créer un compte client (Inscription)
+title [Conception non vérifiée] SD3 - Créer un compte client (Inscription)
 autonumber
 
 actor Visiteur as V

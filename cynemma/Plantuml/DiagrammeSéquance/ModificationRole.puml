@@ -1,5 +1,5 @@
 @startuml
-title SD4 - Modifier le rôle des utilisateurs
+title [Conception non vérifiée] SD4 - Modifier le rôle des utilisateurs
 autonumber
 
 actor Administrateur as Admin
