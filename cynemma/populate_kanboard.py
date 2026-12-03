@@ -1466,13 +1466,13 @@ BACKLOG_DATA: list[dict[str, Any]] = [
         "objective": "Documenter l'architecture multi-modules, les contrats d'API et le guide d'installation.",
         "description": (
             "Rédaction des documents techniques majeurs du projet : `README.md` (présentation, technologies, matrice des rôles, "
-            "architecture MVC, limites connues), `EXPLICATION_FONCTIONNEMENT_API.md` (fonctionnement détaillé de l'API /api/trailer, "
-            "cache MySQL, service TMDB) et `API/PLAN_TESTS.md` (stratégie et couverture des tests automatisés)."
+            "architecture MVC, limites connues), `API/docs/Fonctionnement.md` (fonctionnement détaillé de l'API /api/trailer, "
+            "cache MySQL, service TMDB) et `API/docs/PLAN_TESTS.md` (stratégie et couverture des tests automatisés)."
         ),
         "subtasks": [
             "Rédiger le README.md exhaustif avec schémas Mermaid et guide d'installation",
-            "Rédiger EXPLICATION_FONCTIONNEMENT_API.md décrivant le cache et les flux HTTP",
-            "Documenter la stratégie de test et les limites actuelles dans API/PLAN_TESTS.md",
+            "Rédiger API/docs/Fonctionnement.md décrivant le cache et les flux HTTP",
+            "Documenter la stratégie de test et les limites actuelles dans API/docs/PLAN_TESTS.md",
         ],
         "acceptance_criteria": [
             "La documentation technique décrit fidèlement l'état réel du code.",

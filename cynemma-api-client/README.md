@@ -1,16 +1,45 @@
-# Cynemma API Client SDK (`cynemma-api-client`)
+# Cynemma API Client SDK
 
-Bibliothèque cliente Java (SDK officiel sous forme de fichier JAR) permettant aux applications clientes de communiquer de manière typée, robuste et sécurisée avec l'API REST Cynemma (`cynemma-api`).
+**Bibliothèque cliente Java officielle de l’API REST Cynemma.**
+
+Le module `cynemma-api-client` fournit aux applications Java une interface typée pour appeler l’API Cynemma. Il centralise les requêtes HTTP, l’envoi des jetons Bearer JWT, la lecture des réponses et la gestion des erreurs.
+
+## Sommaire
+
+- [Présentation](#présentation)
+- [Prérequis](#prérequis)
+- [Installation](#installation)
+- [Fonctionnalités et endpoints](#fonctionnalités-et-endpoints)
+- [Documentation](#documentation)
+- [Compilation](#compilation)
+
+## Présentation
+
+Le SDK est distribué sous forme de bibliothèque Java au format JAR. Il propose des services dédiés à la santé de l’API, aux bandes-annonces et aux films TMDB.
+
+## Prérequis
+
+| Composant | Version |
+| --- | --- |
+| Java | 21 ou supérieur |
+| Maven | Version compatible avec le projet |
+| API Cynemma | Accessible depuis l’application cliente |
 
 ## Installation
 
-Depuis ce dossier, compilez et installez le JAR dans le dépôt Maven local :
+### Compiler et installer le SDK
+
+Depuis le répertoire `cynemma-api-client`, lancez :
 
 ```bash
 mvn clean install
 ```
 
-Le module requiert Java 21 et Maven. Ajoutez ensuite cette dépendance au projet consommateur :
+Maven compile le projet, exécute les tests configurés et installe le JAR dans le dépôt Maven local.
+
+### Ajouter la dépendance Maven
+
+Dans le `pom.xml` du projet consommateur, ajoutez :
 
 ```xml
 <dependency>
@@ -20,32 +49,58 @@ Le module requiert Java 21 et Maven. Ajoutez ensuite cette dépendance au projet
 </dependency>
 ```
 
-- **Groupe** : `fr.turgot`
-- **Artefact** : `cynemma-api-client`
-- **Version** : `1.0.0`
-- **Packaging** : `jar`
-- **Version Java cible** : Java 21+
+| Propriété | Valeur |
+| --- | --- |
+| Group ID | `fr.turgot` |
+| Artifact ID | `cynemma-api-client` |
+| Version | `1.0.0` |
+| Packaging | `jar` |
+| Java cible | 21+ |
+
+## Fonctionnalités et endpoints
+
+| Méthode | Endpoint | Accès | Méthode du SDK |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | Public | `client.health().checkHealth()` |
+| `GET` | `/api/trailer?film={titre}&year={année}` | Public | `client.trailers().getTrailer(film, year)` |
+| `GET` | `/api/internal/tmdb/now-playing` | JWT, rôle `EMPLOYE` | `client.tmdb().getNowPlaying()` |
+| `GET` | `/api/internal/tmdb/movies/{tmdbId}` | JWT, rôle `EMPLOYE` | `client.tmdb().getMovieDetails(tmdbId)` |
+| `GET` | `/api/internal/tmdb/movies/{tmdbId}/poster` | JWT, rôle `EMPLOYE` | `client.tmdb().downloadPoster(tmdbId)` |
+| `POST` | `/api/internal/tmdb/movies/{tmdbId}/trailer-cache` | JWT, rôle `EMPLOYE` | `client.tmdb().cacheTrailer(tmdbId, titre)` |
+
+Les endpoints TMDB protégés attendent un jeton JWT valide avec les autorisations requises par l’API. Le SDK permet de fournir ce jeton au client ou aux appels concernés. Consultez le guide d’authentification pour le détail.
+
+Le téléchargement d’affiche retourne les données de l’image sous forme de tableau d’octets. L’API accepte les formats JPEG et PNG.
+
+## Documentation
+
+| Document | Description |
+| --- | --- |
+| [Utilisation](docs/UTILISATION.md) | Création du client et exemples d’appels. |
+| [Authentification et sécurité réseau](docs/AUTHENTIFICATION.md) | Fourniture des jetons JWT et configuration des URL. |
+| [Exceptions](docs/EXCEPTIONS.md) | Erreurs HTTP et réseau exposées par le client. |
+| [Architecture](docs/ARCHITECTURE.md) | Organisation interne du SDK et déroulement d’une requête. |
+
+## Compilation
+
+Pour compiler le module et vérifier le projet :
+
+```bash
+mvn clean verify
+```
+
+Pour installer le JAR dans le dépôt Maven local :
+
+```bash
+mvn clean install
+```
 
 ---
 
-## Fonctionnalités couvertes
+**Projet :** Cynemma
 
-Le SDK encapsule et type l'ensemble des endpoints réels de l'API Cynemma :
+**Module :** `cynemma-api-client`
 
-| Méthode HTTP | Chemin Endpoint | Authentification | Service SDK | Description |
-|:---|:---|:---|:---|:---|
-| `GET` | `/api/health` | Public | `client.health().checkHealth()` | État de santé du service et de la base MySQL. |
-| `GET` | `/api/trailer?film={titre}&year={annee}` | Public | `client.trailers().getTrailer(film, year)` | Recherche de bande-annonce YouTube. |
-| `GET` | `/api/internal/tmdb/now-playing` | Bearer JWT (`EMPLOYE`) | `client.tmdb().getNowPlaying()` | Suggestions de films TMDB à l'affiche. |
-| `GET` | `/api/internal/tmdb/movies/{tmdbId}` | Bearer JWT (`EMPLOYE`) | `client.tmdb().getMovieDetails(tmdbId)` | Fiche détaillée TMDB d'un film. |
-| `GET` | `/api/internal/tmdb/movies/{tmdbId}/poster` | Bearer JWT (`EMPLOYE`) | `client.tmdb().downloadPoster(tmdbId)` | Affiche haute définition en binaire (JPEG/PNG). |
-| `POST` | `/api/internal/tmdb/movies/{tmdbId}/trailer-cache` | Bearer JWT (`EMPLOYE`) | `client.tmdb().cacheTrailer(tmdbId, titre)` | Déclenchement de la mise en cache de bande-annonce. |
+**Type :** bibliothèque cliente Java (SDK)
 
----
-
-## Guides
-
-- [Utilisation](UTILISATION.md) : création du client et appels disponibles.
-- [Authentification et sécurité réseau](AUTHENTIFICATION.md) : fourniture de jetons et règles d'URL.
-- [Exceptions](EXCEPTIONS.md) : erreurs HTTP et réseau exposées par le client.
-- [Architecture](ARCHITECTURE.md) : organisation du module et flux d'une requête.
+**Statut :** en cours de développement

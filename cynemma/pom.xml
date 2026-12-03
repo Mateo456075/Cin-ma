@@ -125,8 +125,12 @@
     <resources>
       <resource>
         <directory>src/main/resources</directory>
+        <excludes><exclude>**/._*</exclude></excludes>
       </resource>
     </resources>
+    <testResources>
+      <testResource><directory>src/test/resources</directory><excludes><exclude>**/._*</exclude></excludes></testResource>
+    </testResources>
     <pluginManagement>
       <plugins>
         <plugin>
@@ -140,6 +144,10 @@
         <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
           <version>3.14.1</version>
+          <configuration>
+            <excludes><exclude>**/._*</exclude></excludes>
+            <testExcludes><testExclude>**/._*</testExclude></testExcludes>
+          </configuration>
         </plugin>
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
@@ -166,9 +174,14 @@
     </pluginManagement>
     <plugins>
       <plugin>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.4.0</version>
+        <configuration><packagingExcludes>**/._*</packagingExcludes></configuration>
+      </plugin>
+      <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.13</version>
+        <version>0.8.16</version>
         <executions>
           <execution>
             <goals>

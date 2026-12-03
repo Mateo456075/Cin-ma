@@ -138,12 +138,12 @@ exposée, mais son utilisation par l’interface n’est pas établie.
 
 Pour une explication détaillée du fonctionnement de l’API, de son parcours de
 requête et de l’intégration TMDB, consultez
-[EXPLICATION_FONCTIONNEMENT_API.md](EXPLICATION_FONCTIONNEMENT_API.md).
+[guide de fonctionnement de l'API](API/docs/Fonctionnement.md).
 La référence des routes HTTP de l’application est présentée dans la
 [documentation API](docs/API/README.md), qui distingue les endpoints JSON des
 routes MVC de formulaires et de pages. La spécification OpenAPI compatible
 Swagger Editor se trouve dans
-[API/Documentation/openapi.yaml](API/Documentation/openapi.yaml) ; elle décrit
+[API/docs/openapi.yaml](API/docs/openapi.yaml) ; elle décrit
 les six routes JSON du WAR API indépendant.
 
 ### Modèle métier
@@ -158,7 +158,7 @@ Cin-ma/
 ├── API/
 │   ├── pom.xml
 │   ├── README.md
-│   ├── Documentation/
+│   ├── docs/
 │   │   └── openapi.yaml
 │   └── src/main/java/fr/turgot/api/
 │       ├── controller/          # Servlets JSON
@@ -168,8 +168,15 @@ Cin-ma/
 │       └── service/             # Appels TMDB et Cache-Aside
 ├── docs/
 │   └── API/                    # Référence détaillée des routes HTTP et MVC
+├── cynemma-api-client/
+│   ├── pom.xml
+│   ├── README.md
+│   ├── docs/                   # Guides d’utilisation, sécurité, erreurs et architecture
+│   └── src/                    # Sources et tests du JAR SDK
 └── cynemma/
     ├── pom.xml
+    ├── README.md
+    ├── docs/                   # Diagrammes UML du modèle principal
     ├── init_database.sql
     ├── populate_kanboard.py
     └── src/
@@ -193,7 +200,9 @@ servies par `PosterImageServlet`; les nouveaux fichiers ne sont pas écrits dans
 Le WAR API indépendant est dans [`API/`](API/README.md). Il héberge les routes
 JSON et possède le service TMDB ainsi que le DAO du cache. L'application
 principale conserve ses pages et routes MVC ; son `/api/trailer` est un relais
-vers l'API pour préserver l'URL utilisée par les clients existants.
+vers l'API pour préserver l'URL utilisée par les clients existants. Le module
+[`cynemma-api-client/`](cynemma-api-client/README.md) fournit le JAR Java qui
+consomme les endpoints de l'API sans dépendre des WAR.
 
 ## Prérequis
 

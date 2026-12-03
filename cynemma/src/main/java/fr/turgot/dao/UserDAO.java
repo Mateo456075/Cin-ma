@@ -12,6 +12,9 @@ import jakarta.persistence.TypedQuery;
 
 public class UserDAO {
     public Utilisateur authenticate(String username, String plainPassword) {
+        if (plainPassword == null) {
+            return null;
+        }
 
         String jpql = "SELECT u FROM Utilisateur u WHERE u.login = :u";
 
@@ -22,16 +25,17 @@ public class UserDAO {
             query.setMaxResults(1);
 
             Utilisateur user = query.getSingleResult();
-            try {
-                if (BCrypt.checkpw(plainPassword, user.getMotDePasse())) {
-                    return user;
-                }
-            } catch (IllegalArgumentException e) {
-                if (plainPassword.equals(user.getMotDePasse())) {
-                    return user;
-                }
+            String storedHash = user.getMotDePasse();
+            if (storedHash == null || !storedHash.matches("\\A\\$2[aby]\\$(?:0[4-9]|[12][0-9]|3[01])\\$[./A-Za-z0-9]{53}\\z")) {
+                return null;
             }
-            return null;
+            try {
+                String compatibleHash = storedHash.startsWith("$2a$")
+                        ? storedHash : "$2a$" + storedHash.substring(4);
+                return BCrypt.checkpw(plainPassword, compatibleHash) ? user : null;
+            } catch (IllegalArgumentException e) {
+                return null;
+            }
 
         } catch (NoResultException e) {
             return null;

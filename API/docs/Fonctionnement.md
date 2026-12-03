@@ -99,13 +99,13 @@ TmdbCacheDAO.findByFilmTitle()
     JSON et le renvoie au client.
 
 Les fichiers et méthodes principaux sont
-[TrailerServlet.java](API/src/main/java/fr/turgot/api/controller/TrailerServlet.java),
-[TmdbService.java](API/src/main/java/fr/turgot/api/service/TmdbService.java) et
-[TmdbCacheDAO.java](API/src/main/java/fr/turgot/api/dao/TmdbCacheDAO.java).
+[TrailerServlet.java](../src/main/java/fr/turgot/api/controller/TrailerServlet.java),
+[TmdbService.java](../src/main/java/fr/turgot/api/service/TmdbService.java) et
+[TmdbCacheDAO.java](../src/main/java/fr/turgot/api/dao/TmdbCacheDAO.java).
 
 ## 3. La servlet : recevoir la requête et répondre
 
-Fichier : [TrailerServlet.java](API/src/main/java/fr/turgot/api/controller/TrailerServlet.java)
+Fichier : [TrailerServlet.java](../src/main/java/fr/turgot/api/controller/TrailerServlet.java)
 
 ### Annotation et classe
 
@@ -171,7 +171,7 @@ réponse HTTP avec `response.getWriter()`.
 
 ## 4. Le service : logique du cache et appels TMDB
 
-Fichier : [TmdbService.java](API/src/main/java/fr/turgot/api/service/TmdbService.java)
+Fichier : [TmdbService.java](../src/main/java/fr/turgot/api/service/TmdbService.java)
 
 Cette classe orchestre le parcours : cache d’abord, TMDB ensuite. Elle n’est
 pas une servlet et n’écrit pas directement dans la réponse HTTP.
@@ -320,7 +320,7 @@ return response.body();
 
 ## 5. Le DAO et le cache JDBC
 
-Fichier : [TmdbCacheDAO.java](API/src/main/java/fr/turgot/api/dao/TmdbCacheDAO.java)
+Fichier : [TmdbCacheDAO.java](../src/main/java/fr/turgot/api/dao/TmdbCacheDAO.java)
 
 Un DAO (*Data Access Object*) regroupe les opérations d’accès aux données. Ici,
 il utilise JDBC pour lire et écrire `tmdb_cache`. Ce n’est pas une entité JPA
@@ -379,7 +379,7 @@ java:comp/env/jdbc/cynema
 crée pas à elle seule la connexion réelle. Le serveur doit aussi configurer et
 lier une `DataSource` à ce nom.
 
-À distinguer : [persistence.xml](cynemma/src/main/resources/META-INF/persistence.xml)
+À distinguer : [persistence.xml](../../cynemma/src/main/resources/META-INF/persistence.xml)
 configure Hibernate/JPA avec une URL JDBC et des propriétés propres à JPA.
 Le DAO du cache utilise séparément la `DataSource` JNDI. La configuration JPA
 ne configure donc pas automatiquement cette connexion JNDI.
@@ -387,7 +387,7 @@ ne configure donc pas automatiquement cette connexion JNDI.
 ## 6. La table SQL du cache
 
 La définition se trouve dans
-[init_database.sql](cynemma/init_database.sql). Les colonnes sont :
+[init_database.sql](../../cynemma/init_database.sql). Les colonnes sont :
 
 | Colonne | Type | Rôle |
 |---|---|---|
@@ -406,7 +406,7 @@ L'API TMDB est construite comme le WAR Maven indépendant `API/`; l'application
 principale `cynemma/` est un autre WAR et appelle ce service par HTTP. Chaque
 projet possède son propre POM.
 
-Le projet API utilise [pom.xml](API/pom.xml) pour déclarer ses dépendances et
+Le projet API utilise [pom.xml](../pom.xml) pour déclarer ses dépendances et
 son assemblage :
 
 - `maven.compiler.release` vaut **21** : le projet est configuré pour le niveau

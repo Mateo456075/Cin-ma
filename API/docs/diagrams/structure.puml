@@ -1,0 +1,79 @@
+@startuml
+title Cynemma API - Classes du code actuel
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "fr.turgot.api.controller" {
+    class HealthServlet {
+        +doGet(request, response)
+    }
+    class TrailerServlet {
+        +doGet(request, response)
+    }
+    class InternalTmdbServlet {
+        +doGet(request, response)
+        +doPost(request, response)
+        -authorize(request, response)
+    }
+}
+
+package "fr.turgot.api.security" {
+    class JwtTokenVerifier {
+        +authorizeEmployee(request)
+    }
+}
+
+package "fr.turgot.api.service" {
+    class TmdbService {
+        +getTrailerKey(film, year)
+        +getNowPlayingMovies()
+        +getMovieDetails(tmdbId)
+        +getTrailerKeyForMovie(tmdbId, title)
+        +downloadPoster(posterPath)
+    }
+}
+
+package "fr.turgot.api.dao" {
+    class TmdbCacheDAO {
+        +findByFilmTitle(title)
+        +save(title, tmdbId, trailerKey)
+        +checkConnection()
+    }
+}
+
+package "fr.turgot.api.config" {
+    class LocalConfiguration {
+        +get(name)
+    }
+}
+
+package "Types de données" {
+    class TmdbMovie <<record>>
+}
+
+database "MySQL\ntmdb_cache" as DB
+cloud "TMDB API" as TMDB
+cloud "Serveur d'images TMDB" as Images
+node "Conteneur Servlet" as Container
+
+HealthServlet ..> TmdbCacheDAO : checkConnection
+TrailerServlet --> TmdbService
+InternalTmdbServlet --> TmdbService
+InternalTmdbServlet ..> JwtTokenVerifier : contrôle JWT dans la servlet
+TmdbService --> TmdbCacheDAO
+TmdbService ..> LocalConfiguration : TMDB_API_KEY
+TmdbService --> TmdbMovie
+TmdbService --> TMDB : HTTP
+TmdbService --> Images : HTTP
+TmdbCacheDAO --> DB : JDBC / DataSource JNDI
+Container --> HealthServlet
+Container --> TrailerServlet
+Container --> InternalTmdbServlet
+
+note bottom of InternalTmdbServlet
+    GET /api/internal/tmdb/*
+    et POST .../trailer-cache
+end note
+
+@enduml

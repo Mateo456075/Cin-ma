@@ -56,8 +56,10 @@ public class AuthentificationServlet extends HttpServlet {
                 getServletContext().getRequestDispatcher(LinkHelper.JSP_ROOT + "Authentification.jsp").forward(request, response);
             } else {
                 // On met directement l'utilisateur complet en session pour conserver son rôle !
-                request.getSession().setAttribute("usere", user);
-                SessionRegistry.register(request.getSession(), user.getLogin());
+                var session = request.getSession();
+                request.changeSessionId();
+                session.setAttribute("usere", user);
+                SessionRegistry.register(session, user.getLogin());
                 
                 String role = user.getTypeUtilisateur();
                 String pageCible = "visiteur.jsp";

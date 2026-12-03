@@ -6,7 +6,7 @@ qui rendent des JSP ou traitent les formulaires de l'application principale.
 
 ## Contenu
 
-- [Spécification OpenAPI 3.1](../../API/Documentation/openapi.yaml)
+- [Spécification OpenAPI 3.1](../../API/docs/openapi.yaml)
 - [Référence des routes et endpoints](Endpoints.md)
 - [Erreurs, limites et points à confirmer](Errors.md)
 
@@ -98,5 +98,5 @@ sans partager la session HTTP du navigateur.
 Les annotations `@WebServlet`, les méthodes `doGet`/`doPost`, leurs paramètres,
 les contrôles de session/CSRF, les DAO/services appelés, les vues JSP, le POM,
 `web.xml`, `persistence.xml` et le schéma SQL ont été consultés. La
-[documentation fonctionnelle TMDB](../../EXPLICATION_FONCTIONNEMENT_API.md)
+[documentation fonctionnelle TMDB](../../API/docs/Fonctionnement.md)
 décrit plus longuement la logique de bande-annonce et de cache.

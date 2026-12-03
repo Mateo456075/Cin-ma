@@ -13,7 +13,10 @@ les JSP, les sessions utilisateur et la persistance des films importés.
 API/
 ├── pom.xml
 ├── README.md
-├── Documentation/openapi.yaml
+├── docs/
+│   ├── openapi.yaml
+│   ├── PLAN_TESTS.md
+│   └── diagrams/
 └── src/
     ├── main/java/fr/turgot/api/
     │   ├── controller/       # Servlets HTTP/JSON et validation de protocole
@@ -42,7 +45,7 @@ garder l'URL historique de l'application.
 | `GET /api/internal/tmdb/movies/{tmdbId}/poster` | JWT employé | Téléchargement de l'affiche |
 | `POST /api/internal/tmdb/movies/{tmdbId}/trailer-cache` | JWT employé | Prépare le cache de bande-annonce |
 
-L'OpenAPI [Documentation/openapi.yaml](Documentation/openapi.yaml) décrit ces
+L'OpenAPI [docs/openapi.yaml](docs/openapi.yaml) décrit ces
 routes uniquement. Les routes HTML/MVC existantes sont inventoriées dans la
 [documentation HTTP générale](../docs/API/README.md). Les fonctionnalités
 réservation avancée, hold temporaire, panier, tarifs, produits, paiement et
@@ -202,7 +205,7 @@ notamment ceux du client API, du stockage des affiches et du parcours d'import.
 
 ## Documentation
 
-Ouvrir [Documentation/openapi.yaml](Documentation/openapi.yaml) dans 42Crunch
+Ouvrir [docs/openapi.yaml](docs/openapi.yaml) dans 42Crunch
 OpenAPI Editor. Le serveur inscrit dans le fichier est une URL de développement
 indicative ; l'URL effective dépend du conteneur. Le schéma OpenAPI ne remplace
 pas l'authentification serveur à serveur et ne contient aucun secret.

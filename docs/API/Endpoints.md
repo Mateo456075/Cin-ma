@@ -148,7 +148,7 @@ l'endpoint santé.
 - **Source :** [`InternalTmdbServlet`](../../API/src/main/java/fr/turgot/api/controller/InternalTmdbServlet.java).
 
 Le format détaillé des schémas et réponses est aussi disponible dans la
-[spécification OpenAPI](../../API/Documentation/openapi.yaml).
+[spécification OpenAPI](../../API/docs/openapi.yaml).
 
 ## Routes MVC
 

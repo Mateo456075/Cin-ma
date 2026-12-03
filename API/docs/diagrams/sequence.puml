@@ -1,0 +1,61 @@
+@startuml
+title Cynemma API - Séquence des requêtes HTTP
+autonumber
+
+actor "Client HTTP" as Client
+participant "HealthServlet" as Health
+participant "TrailerServlet" as Trailer
+participant "InternalTmdbServlet" as Internal
+participant "JwtTokenVerifier" as Verifier
+participant "TmdbService" as Service
+participant "TmdbCacheDAO" as DAO
+database "MySQL\ntmdb_cache" as DB
+participant "TMDB" as TMDB
+
+== Santé ==
+Client -> Health : GET /api/health
+Health -> DAO : checkConnection()
+DAO -> DB : obtenir une connexion JNDI
+DB --> DAO : connexion ou SQLException
+DAO --> Health : résultat
+Health --> Client : 200 UP / 503 DOWN (JSON)
+
+== Bande-annonce publique ==
+Client -> Trailer : GET /api/trailer?film=...&year=...
+Trailer -> Trailer : valider film et année
+alt Paramètre invalide
+    Trailer --> Client : 400 (JSON erreur)
+else Paramètres valides
+    Trailer -> Service : getTrailerKey(film, year)
+    Service -> DAO : findByFilmTitle(cacheTitle)
+    DAO -> DB : SELECT tmdb_cache
+    DB --> DAO : entrée ou absence
+    alt Cache valide
+        DAO --> Service : clé ou absence mémorisée
+    else Cache manquant ou expiré
+        Service -> TMDB : recherche du film puis des vidéos
+        TMDB --> Service : résultats JSON
+        Service -> Service : choisir une bande-annonce YouTube
+        Service -> DAO : save(cacheTitle, tmdbId, key)
+        DAO -> DB : INSERT / UPDATE tmdb_cache
+        DB --> DAO : résultat SQL
+    end
+    Service --> Trailer : clé présente ou Optional vide
+    Trailer --> Client : 200 ou 404 (JSON)
+end
+
+== Import TMDB réservé à l'employé ==
+Client -> Internal : GET /api/internal/tmdb/now-playing\nAuthorization: Bearer JWT
+Internal -> Verifier : authorizeEmployee(request)
+Verifier --> Internal : AUTHORIZED / FORBIDDEN / UNAUTHORIZED / NOT_CONFIGURED
+alt Non autorisé
+    Internal --> Client : 401, 403 ou 503 (JSON)
+else Autorisé
+    Internal -> Service : getNowPlayingMovies()
+    Service -> TMDB : GET /movie/now_playing
+    TMDB --> Service : résultats
+    Service --> Internal : liste TmdbMovie
+    Internal --> Client : 200 (JSON)
+end
+
+@enduml
