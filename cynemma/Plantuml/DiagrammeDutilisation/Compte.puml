@@ -1,5 +1,5 @@
 @startuml
-title UCD 1 - Consultation et Gestion des comptes (avec Fidélité)
+title [Conception non vérifiée] UCD 1 - Consultation et Gestion des comptes (avec Fidélité)
 left to right direction
 skinparam packageStyle rectangle
 skinparam actorStyle awesome

@@ -1,5 +1,5 @@
 @startuml
-title SD7 - Créer une séance
+title [Conception non vérifiée] SD7 - Créer une séance
 autonumber
 
 actor Administrateur as Admin

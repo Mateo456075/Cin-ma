@@ -1,5 +1,5 @@
 @startuml
-title SD2A - Se connecter
+title [Conception non vérifiée] SD2A - Se connecter
 autonumber
 
 actor "Utilisateur" as U

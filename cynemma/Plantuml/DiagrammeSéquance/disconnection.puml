@@ -1,5 +1,5 @@
 @startuml
-title SD2B - Se déconnecter
+title [Conception non vérifiée] SD2B - Se déconnecter
 autonumber
 
 actor "Utilisateur connecté" as U

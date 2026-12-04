@@ -1,5 +1,5 @@
 @startuml
-title SD5 - Créer une salle et sa configuration
+title [Conception non vérifiée] SD5 - Créer une salle et sa configuration
 autonumber
 
 actor Administrateur as Admin

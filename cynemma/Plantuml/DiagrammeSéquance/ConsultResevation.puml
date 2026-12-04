@@ -1,5 +1,5 @@
 @startuml
-title SD9 - Consulter ses réservations
+title [Conception non vérifiée] SD9 - Consulter ses réservations
 autonumber
 
 actor Client as C

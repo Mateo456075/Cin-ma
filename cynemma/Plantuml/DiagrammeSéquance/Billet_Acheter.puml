@@ -1,5 +1,5 @@
 @startuml
-title SD8 - Acheter des billets et simuler le paiement
+title [Conception non vérifiée] SD8 - Acheter des billets et simuler le paiement
 autonumber
 
 actor Client as C
