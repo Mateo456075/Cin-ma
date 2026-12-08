@@ -137,15 +137,40 @@ CREATE TABLE billets (
     seance_id INT NOT NULL,
     siege_id INT NOT NULL,
     tarif_applique DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+    tarif VARCHAR(20) NOT NULL DEFAULT 'ADULTE',
+    prix DECIMAL(6, 2) NOT NULL DEFAULT 0.00,
+    public_uuid VARCHAR(36) NOT NULL,
+    statut VARCHAR(20) NOT NULL DEFAULT 'VALIDE',
     UNIQUE KEY uq_billets_seance_siege (seance_id, siege_id),
+    UNIQUE KEY uq_billets_public_uuid (public_uuid),
     INDEX idx_billets_reservation_id (reservation_id),
     CONSTRAINT chk_billets_tarif CHECK (tarif_applique >= 0),
+    CONSTRAINT chk_billets_type_tarif
+        CHECK (tarif IN ('ADULTE', 'ENFANT', 'ETUDIANT', 'SENIOR')),
+    CONSTRAINT chk_billets_prix CHECK (prix >= 0),
+    CONSTRAINT chk_billets_statut
+        CHECK (statut IN ('VALIDE', 'UTILISE', 'ANNULE')),
     CONSTRAINT fk_billets_reservation
         FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE CASCADE,
     CONSTRAINT fk_billets_seance
         FOREIGN KEY (seance_id) REFERENCES seances(id),
     CONSTRAINT fk_billets_siege
         FOREIGN KEY (siege_id) REFERENCES sieges(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE controles_billets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    horodatage_utc DATETIME(6) NOT NULL,
+    utilisateur_id INT NOT NULL,
+    resultat VARCHAR(24) NOT NULL,
+    jeton_extrait VARCHAR(80) NOT NULL,
+    INDEX idx_controles_billets_horodatage (horodatage_utc),
+    INDEX idx_controles_billets_utilisateur (utilisateur_id),
+    CONSTRAINT chk_controles_billets_resultat CHECK (
+        resultat IN ('VALIDE', 'DEJA_UTILISE', 'ANNULE', 'INCONNU', 'SIGNATURE_INVALIDE')
+    ),
+    CONSTRAINT fk_controles_billets_utilisateur
+        FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT DELAYED IGNORE INTO `utilisateurs` (`id`, `nom`, `email`, `mot_de_passe`, `login`, `type_utilisateur`) VALUES

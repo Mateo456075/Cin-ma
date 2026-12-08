@@ -18,6 +18,7 @@
         <class>fr.turgot.dao.model.Seance</class>
         <class>fr.turgot.dao.model.Reservation</class>
         <class>fr.turgot.dao.model.Billet</class>
+        <class>fr.turgot.dao.model.ControleBillet</class>
         
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver" />

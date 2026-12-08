@@ -67,7 +67,7 @@ public class Reservation {
 
     public void calculerMontantTotal() {
         montantTotal = billets.stream()
-                .map(Billet::getTarifApplique)
+                .map(Billet::getPrix)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }
